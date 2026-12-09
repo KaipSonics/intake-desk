@@ -1,0 +1,57 @@
+{
+  "name": "KaipSonics · Intake Desk",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "405820b1-6ea3-4336-8ed8-a870f31495df",
+      "webhookId": "972aa6ce-b3ad-47be-8034-57256792a132",
+      "name": "Заявка",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "intake-desk",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "670a288a-49a2-476e-9ba9-1212f738fb62",
+      "name": "Подготовить черновик",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://desk:8765/intake",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { email: $json.body.email, message: $json.body.message } }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Заявка": {
+      "main": [
+        [
+          {
+            "node": "Подготовить черновик",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

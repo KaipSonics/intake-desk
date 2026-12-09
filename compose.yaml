@@ -1,0 +1,25 @@
+services:
+  desk:
+    image: python:3.12-alpine
+    working_dir: /app
+    command: python desk.py serve
+    volumes:
+      - ./desk.py:/app/desk.py:ro
+      - records:/data
+    environment:
+      DESK_BIND: 0.0.0.0
+      DESK_DB: /data/mock.sqlite
+      DESK_MODE: mock
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.19.0
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - flows:/home/node/.n8n
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+volumes:
+  records:
+  flows:
+

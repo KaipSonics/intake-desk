@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Intake Desk · KaipSonics</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#162e29;font:16px/1.5 Inter,Arial,sans-serif}header{background:#153e35;color:white;padding:16px max(5vw,18px);display:flex;align-items:center;gap:12px}header b{background:#c6ee94;color:#163b31;padding:4px 8px;border-radius:5px}header small{margin-left:auto}main{max-width:1180px;margin:auto;padding:32px 4vw}h1{font-size:clamp(36px,6vw,66px);line-height:1.05;letter-spacing:-.05em;margin:0}h2{font-size:23px;letter-spacing:-.035em;margin:0 0 16px}.intro{max-width:760px;color:#405850}.grid{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(300px,1.2fr);gap:18px;align-items:start}section{background:white;border:1px solid #ced7cc;border-radius:14px;padding:22px;margin-bottom:18px}label{display:block;font-weight:bold;margin:10px 0 4px}input,textarea,select,button{font:inherit;max-width:100%;border:1px solid #899d91;border-radius:6px;padding:9px}input,textarea{width:100%}textarea{min-height:95px}button{background:#174e3f;color:white;cursor:pointer;margin:8px 5px 0 0}.secondary{background:white;color:#214a3c}article{border-top:1px solid #d5dfd5;padding:14px 0;overflow-wrap:anywhere}article p{margin:6px 0}article strong{color:#36634a}ol{padding-left:22px}li{padding:3px 0}#notice{font-weight:bold;color:#27594a}small{font-size:13px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ed9d18}@media(max-width:720px){.grid{display:block}main{padding-top:24px}section{padding:16px}}
+</style></head><body><header><b>KS</b> KaipSonics <small>Рабочее место оператора</small></header><main><h1>Intake Desk</h1><p class="intro">Приём и согласование заявок. Используйте вымышленные данные. Очередь и журнал сохраняются в этом браузере. Для записи в настоящий Битрикс24 требуется отдельное серверное развёртывание.</p><div class="grid"><section><h2>Новая заявка</h2><form id="form"><label for="email">Email</label><input type="email" id="email" required maxlength="254" placeholder="studio@example.test"><label for="message">Текст обращения</label><textarea id="message" required maxlength="3000" placeholder="Нужна смета на ремонт студии"></textarea><button>Принять заявку</button></form><p id="notice" role="status"></p></section><section><h2>Очередь <span id="count"></span></h2><div id="queue"></div></section></div><section><h2>Журнал операций</h2><ol id="log"></ol></section></main><script>
+const el=id=>document.getElementById(id);
+const key='kaipsonics.intake-desk.v1';
+let data={rows:[],events:[]};
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved && Array.isArray(saved.rows)&&Array.isArray(saved.events))data=saved}catch{}
+const labels={review:'Требует уточнения',draft:'Черновик',error:'Отказ локальной CRM',sent:'Подтверждено'};
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function button(parent,text,action,secondary=false){const b=node('button',text);if(secondary)b.className='secondary';b.onclick=action;parent.append(b)}
+function record(text){data.events.unshift(new Date().toLocaleTimeString('ru-RU')+' · '+text);el('notice').textContent=text;try{localStorage.setItem(key,JSON.stringify(data))}catch{el('notice').textContent+=' · Хранилище недоступно, изменения действуют до закрытия.'}render()}
+function render(){
+ el('count').textContent='· '+data.rows.length;
+ const q=el('queue');q.replaceChildren();
+ if(!data.rows.length)q.append(node('p','Очередь пуста. Примите первое обращение.'));
+ for(const row of [...data.rows].reverse()){
+  const box=node('article','');q.append(box);
+  box.append(node('strong','#'+row.id+' · '+labels[row.state]),node('p',row.email),node('p',row.message));
+  if(row.state==='sent'){box.append(node('small',row.category+' · LOCAL-'+row.id));continue}
+  const select=document.createElement('select');select.setAttribute('aria-label','Категория заявки '+row.id);
+  for(const name of ['Выберите категорию','Продажи','Поддержка','Другое'])select.append(new Option(name,name==='Выберите категорию'?'':name));
+  select.value=row.category;box.append(select,document.createElement('br'));
+  function deliver(fail){if(!select.value){el('notice').textContent='Выберите категорию для заявки #'+row.id;select.focus();return}
+   row.category=select.value;row.state=fail?'error':'sent';
+   record('#'+row.id+' · '+(fail?'Локальная CRM отклонила запись. Можно повторить подтверждение.':'Оператор подтвердил · LOCAL-'+row.id))}
+  button(box,row.state==='error'?'Повторить подтверждение':'Подтвердить',()=>deliver(false));
+  if(row.state!=='error')button(box,'Воспроизвести отказ',()=>deliver(true),true)
+ }
+ el('log').replaceChildren(...data.events.map(e=>node('li',e)));if(!data.events.length)el('log').append(node('li','Операций пока нет.'));
+}
+el('form').onsubmit=e=>{e.preventDefault();const email=el('email').value.trim().toLowerCase(),message=el('message').value.trim();if(!message){el('notice').textContent='Введите текст обращения';return}
+ const old=data.rows.find(r=>r.email===email);if(old){record('Дубль · уже есть заявка #'+old.id);return}
+ const sale=/смет/i.test(message),id=data.rows.length+1;data.rows.push({id,email,message,category:sale?'Продажи':'',state:sale?'draft':'review'});record('#'+id+' · '+(sale?'Подготовлен черновик':'Нужно уточнить категорию'));el('form').reset()
+};render();
+</script></body></html>

@@ -1,0 +1,10 @@
+services:
+  desk:
+    environment:
+      DESK_MODE: live
+      DESK_DB: /data/live.sqlite
+      BITRIX_WEBHOOK: ${BITRIX_WEBHOOK:?Set your private Bitrix24 webhook}
+      LLM_URL: ${LLM_URL:?Set your HTTPS chat completions endpoint}
+      LLM_MODEL: ${LLM_MODEL:?Set your model}
+      LLM_KEY: ${LLM_KEY:?Set your API key}
+
