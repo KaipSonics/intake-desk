@@ -13,4 +13,3 @@ assert.throws(()=>D.approve(db,5,'sales','sent'));
 D.reconcile(db,5,'found');assert.equal(db.rows[4].attempts,1);
 let row=D.run(db,'reconcile');D.reconcile(db,row.id,'not_found');assert.equal(db.rows.at(-1).state,'closed'); assert.throws(()=>D.approve(db,row.id,'sales','sent'));
 assert.equal(D.payload(db.rows[1],'support').fields.EMAIL[0].VALUE,'orbit@example.test'); console.log('Engine: 12 assertions passed');
-

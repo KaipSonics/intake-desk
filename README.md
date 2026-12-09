@@ -84,4 +84,3 @@ docker compose -p intake-private -f compose.yaml -f compose.live.yaml up -d
 
 `engine.js` — модель браузерных состояний, `workspace.js` — интерфейс.
 Проверить модель: `node test_browser_engine.cjs`. Сверка в браузере показывает оба исхода на синтетических данных. Это не онлайн-сверка и не автоматическое разрешение серверного состояния `reconcile`.
-
