@@ -56,8 +56,7 @@ function run(db,type){
   return intake(db,s);
  }
  let email=s.email;
- const n=db.rows.filter(r=>r.email===email||r.email.startsWith(email.replace('@','+'))).length;
- if(n)email=email.replace('@','+'+(n+1)+'@');
+ for(let next=2;db.rows.some(row=>row.email===email);next++) email=s.email.replace('@','+'+next+'@');
  const res=intake(db,{email,message:s.message});
  if(['sent','crm_error','reconcile'].includes(type))res.state=approve(db,res.id,'sales',type);
  return res;
