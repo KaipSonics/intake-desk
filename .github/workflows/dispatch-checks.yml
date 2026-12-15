@@ -1,0 +1,12 @@
+name: Dispatch checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test dispatch/test.mjs test_browser_engine.cjs
+      - run: python3 -m unittest -v
+      - run: python3 show.py

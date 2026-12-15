@@ -12,7 +12,7 @@ export function classify(text){
     [/сумм|уточняю/i,2,'Уточнение параметра поручения'],
     [/добавьте/i,1,'Дополнительное условие'],
     [/как оформить/i,3,'Запрос объяснения'],
-    [/выставьте|подготовьте/i,0,'Прямая просьба выполнить работу']
+    [/выстав(?:ьте|ить|и)\s+сч[её]т|подготов(?:ьте|ить|ь)/i,0,'Прямая просьба выполнить работу']
   ];
   const match=rules.find(([pattern])=>pattern.test(text));
   return match?{kind:kinds[match[1]],reason:match[2]}:{kind:kinds[6],reason:'Недостаточно контекста'};
@@ -49,11 +49,12 @@ export class Shift{
     const due=t?t.due:this.time+a.minutes;
     e.payload=update?{method:'tasks.task.update',params:{taskId:t.id,fields:{DESCRIPTION:t.description+'\n'+e.text}}}:{method:'tasks.task.add',params:{fields:{TITLE:e.text,DESCRIPTION:e.text,RESPONSIBLE_ID:owner,DEADLINE:new Date(start+due*60000).toISOString()}}};
     this.requests.push(structuredClone(e.payload));e.owner=owner;e.due=due;
-    if(e.fault==='reject'){e.status='отказ';this.note(e.id+' · отказ имитатора: маршрут отключён');return e}
+    if(e.fault==='reject'){e.response={error:'ROUTE_DISABLED'};e.status='отказ';this.note(e.id+' · отказ имитатора: маршрут отключён');return e}
     const task=t||{id:1001+this.mock.length,chat,source:e.id,owner,due};
     task.description=e.payload.params.fields.DESCRIPTION;
     if(!t)this.mock.push(task);
     if(e.fault==='timeout'){e.status='сверка';this.note(e.id+' · ответ потерян после отправки');return e}
+    e.response={result:{task:{id:task.id}}};
     return this.link(e,task,update?'обновлена':'создана')
   }
   link(e,t,status){if(!this.tasks.includes(t))this.tasks.push(t);e.task=t.id;e.status=status;this.note(e.id+' · задача #'+t.id+' · '+status);return e}
@@ -61,4 +62,3 @@ export class Shift{
   reconcile(e){if(e.status!=='сверка')return;const t=this.mock.find(t=>t.source===e.id && t.chat===(e.routeChat||e.chat));if(t)return this.link(e,t,'найдена при сверке')}
   advance(){this.time+=65;this.note('Часы смены +65 мин');for(const t of this.tasks){if(t.due<this.time&&!t.escalated){t.escalated=true;this.note('SLA #'+t.id+' · уведомлён старший смены')}}}
 }
-
