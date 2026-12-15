@@ -1,1 +1,31 @@
-*{box-sizing:border-box}body{margin:0;background:#eef0eb;color:#162d30;font:15px/1.45 "Inter",system-ui,sans-serif}header{padding:12px 4vw;background:#163638;color:#e1eee8;display:flex;justify-content:space-between}a{color:inherit}main{max-width:1600px;margin:auto;padding:22px 3vw}h1,h2,h3,p{margin:0}.mast,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px}.mast h1{font-size:clamp(36px,4vw,58px);letter-spacing:-.065em;line-height:1}.mast p{color:#405a56}.local{text-align:right}.local i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#278665}.toolbar{justify-content:flex-start;flex-wrap:wrap;margin:18px 0 14px;background:#dce8dd;padding:9px 14px;border-radius:8px}.toolbar label{font-weight:600}button,select,textarea{max-width:100%;border:1px solid #aabbb1;border-radius:5px;background:#fff;color:inherit;padding:8px 10px;font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:default}.primary,.action{background:#175b50;color:white;border-color:#175b50}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b87514}nav{display:none}.console{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:13px;align-items:start}section{min-width:0;border:1px solid #c2d0c4;border-radius:9px;padding:17px;background:#fffefa}h2{font-size:22px;letter-spacing:-.04em;border-bottom:1px solid #d6e0d8;padding-bottom:9px}h3{font-size:16px;margin:18px 0 7px}.bubble{display:block;width:100%;margin:10px 0;text-align:left;background:#f3f5ee;overflow-wrap:anywhere}.bubble[aria-pressed=true]{border-left:4px solid #22705e;background:#e4efe4}.bubble small,.bubble span{display:block}.bubble span{font-weight:550;margin-top:4px}small,.hint{color:#4c625c;font-size:13px}form{border-top:1px solid #d6e0d8;margin-top:14px}form label,form select,textarea{display:block;width:100%}form label{font-size:13px;margin:8px 0 4px}textarea{resize:vertical}form button{margin:8px 0}.hint{margin:5px 0}#decision,article{padding:12px 0;overflow-wrap:anywhere}#decision strong{font-size:19px}.meta{font-size:13px;color:#405d53;margin:5px 0}.task{border-left:3px solid #7ba47d;background:#f0f5ed;padding:10px;margin:6px 0}.task p{white-space:pre-line}.exception{background:#fff1d9;padding:10px;margin:6px 0}.exception label,.exception select{display:block;width:100%;margin:5px 0}.exception button,#advance,#repeat{margin-top:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;background:#173535;color:#dbf0da;font:12px/1.45 "IBM Plex Mono",monospace;padding:10px;border-radius:5px}#journal{padding-left:20px;font-size:13px}#journal li{padding:3px 0}#feedback{padding:6px;color:#215c49}details{margin:8px 0}summary{cursor:pointer}@media(max-width:800px){main{padding:14px 10px}.mast{align-items:start}.local{font-size:12px}.local small{font-size:10px}.toolbar{gap:6px;margin:12px 0 8px}.toolbar label{width:100%}.console{display:block}.console section{display:none}.console[data-active=chat] [data-panel=chat],.console[data-active=work] [data-panel=work],.console[data-active=trace] [data-panel=trace]{display:block}nav{display:flex;margin:0 0 8px;gap:2px}nav button{flex:1;padding:9px 2px}nav button[aria-pressed=true]{background:#163638;color:white}}
+/* Base tokens, controls, panel, tags and focus indicator are shared with Intake Desk. */
+.mast,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.local{font:12px var(--mono);text-align:right;color:var(--accent)}
+.local i{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%}
+small,.hint{color:var(--muted)}
+.toolbar{justify-content:flex-start;flex-wrap:wrap;gap:7px;margin:10px 0;padding:11px 13px;background:#151d25;border:1px solid var(--stroke);border-radius:10px}
+.toolbar label{display:flex;align-items:center;gap:8px;margin:0}
+nav{display:none}
+.console{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.panel{padding:15px}.panel h2{margin-top:0}.panel h3{margin-top:16px}
+.bubble{display:block;width:100%;text-align:left;margin:6px 0;background:var(--panel)}
+.bubble[aria-pressed=true]{background:#243a37;border-color:#77beaa}
+.bubble span{display:block;margin:4px 0;font-weight:650}
+.bubble small:first-child,#exchange h3{font:12px var(--mono);color:var(--muted)}
+form{border-top:1px solid var(--stroke);margin-top:14px}
+select{max-width:100%}form select,.exception select{width:100%}
+form label,.exception label{margin-top:8px}form button,#repeat,#advance{margin-top:8px}
+#decision,article{padding:8px 0;overflow-wrap:anywhere}
+.task,.exception{border:1px solid var(--stroke);background:#131d25;border-radius:8px;padding:10px;margin:6px 0}
+.task p{white-space:pre-line;margin:4px 0}.exception{border-left:3px solid #f9c880}
+.exception select{display:block}#journal{padding-left:20px;font-size:13px}
+#journal li{padding:5px 0;border-bottom:1px solid var(--stroke)}
+#feedback{color:var(--accent);margin-top:6px}#exchange pre{margin:5px 0 9px}
+@media(max-width:800px){
+ .console{display:block}.console section{display:none}
+ .console[data-active=chat] [data-panel=chat],.console[data-active=work] [data-panel=work],.console[data-active=trace] [data-panel=trace]{display:block}
+ nav{display:flex;margin:8px 0;gap:3px}nav button{flex:1;min-width:0;padding:8px 3px;font-size:13px}
+ nav button[aria-pressed=true]{background:#243a37;border-color:#77beaa;color:var(--accent)}
+ .mast{display:block}.local{text-align:left;margin:8px 0}.local br{display:none}.local small{margin-left:8px}
+ .toolbar label{width:100%}.panel{padding:12px}
+}

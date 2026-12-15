@@ -11,3 +11,13 @@ test('Исправление после отказа',()=>{const s=run(7);assert
 test('Сверка потерянного ответа без повтора',()=>{const s=run(8),e=s.events[0];assert.equal(s.tasks.length,0);assert.equal(s.mock.length,1);s.repair(e);s.reconcile(e);s.reconcile(e);assert.equal(s.requests.length,1);assert.equal(s.tasks.length,1)});
 test('Дополнение и неоднозначная привязка',()=>{assert.equal(run(9).requests[1].method,'tasks.task.update');const s=run(1),e=s.accept({chat:'chat-17',id:'m3',text:'Добавьте номер'});assert.equal(e.status,'проверка');s.resolve(e,{chat:'chat-17',kind:'Дополнение',target:1002});assert.equal(e.task,1002)});
 
+test('Благодарность в начале нового поручения не скрывает просьбу',()=>{
+  const shift=run(0);
+  const input={id:'m4',chat:'chat-17',text:'Спасибо! Подготовьте акт за май.'};
+  const next=shift.accept(input);
+  assert.equal(next.kind,'Поручение');
+  assert.notEqual(next.task,shift.events[0].task);
+  shift.accept(input);
+  assert.equal(shift.tasks.length,2);
+  assert.equal(shift.requests.length,3);
+});

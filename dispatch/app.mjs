@@ -1,8 +1,8 @@
-import {Shift,accounts,people,kinds,clock} from './core.mjs?v=2';
+import {Shift,accounts,people,kinds,clock} from './core.mjs?v=4';
 import {scenarios} from './scenarios.mjs';
 const el=id=>document.getElementById(id);
 function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
-function action(parent,text,fn){const b=add(parent,'button',text);b.className='action';b.onclick=()=>{fn();render()};return b}
+function action(parent,text,fn){const b=add(parent,'button',text);b.className='primary';b.onclick=()=>{fn();render()};return b}
 function select(parent,title,items,value){const label=add(parent,'label',title);const s=add(label,'select','');for(const [key,name] of items)s.add(new Option(name,key));s.value=value;return s}
 let shift,index,selected,serial;
 function panel(name){
@@ -20,7 +20,10 @@ function render(){
   const b=action(el('messages'),'',()=>{selected=item;panel('work')});
   b.className='bubble';b.setAttribute('aria-pressed',item===e);
   add(b,'small',clock(item.at)+' UTC · '+item.chat+' / '+item.id);
-  add(b,'span',item.text);add(b,'small',item.kind+' · '+item.status);
+  add(b,'span',item.text);
+  const tag=add(b,'small',item.kind+' · '+item.status);
+  const tone={'проверка':'review','сверка':'reconcile','отказ':'crm_error','создана':'sent','обновлена':'sent'};
+  tag.className='tag '+(tone[item.status]||'');
  }
  const d=el('decision'), a=accounts[e.routeChat||e.chat];
  add(d,'strong',e.kind+' · '+e.status);add(d,'p',e.reason+(e.manual?' · Решение подтверждено оператором':''));
