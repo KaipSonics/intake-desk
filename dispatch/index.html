@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>ASV Dispatch · Консоль диспетчера</title><link rel="stylesheet" href="./style.css?v=2"><script type="module" src="./app.mjs?v=2"></script></head>
-<body><header><a href="../">← Intake Desk</a><span>KaipSonics / Operations</span></header><main>
-<div class="mast"><div><h1>ASV Dispatch</h1><p>Консоль обработки переписки</p></div><p class="local"><i></i> Локальная смена<br><small>Вымышленные чаты · имитатор CRM</small></p></div>
+<title>Intake Desk / Dispatch</title><link rel="stylesheet" href="./style.css?v=2"><script type="module" src="./app.mjs?v=2"></script></head>
+<body><header><a href="../">← Intake Desk / Отдельная заявка</a><span>Intake Desk / KaipSonics</span></header><main>
+<div class="mast"><div><h1>ASV Dispatch</h1><p>Расширенный режим связывает сообщения в задачи и помогает разобрать уточнения, повторы и сбои за смену.</p></div><p class="local"><i></i> Локальная смена<br><small>Вымышленные чаты · имитатор CRM</small></p></div>
 <div class="toolbar"><label>Сценарий <select id="scenario"></select></label><button id="next" class="primary">Следующее сообщение</button><button id="reset">Начать заново</button></div>
 <nav aria-label="Панели консоли"><button data-page="chat" aria-pressed="true">Переписка</button><button data-page="work">Решение</button><button data-page="trace">Диагностика</button></nav>
 <div class="console" data-active="chat">
